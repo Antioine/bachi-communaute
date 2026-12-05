@@ -326,4 +326,65 @@ function circuit(open){return `<div class="diagram"><svg viewBox="0 0 320 180" r
 const r=render;render=function(){r();let q=deck[index];if(q&&match(q))document.getElementById('answers').insertAdjacentHTML('beforebegin',circuit(false));};
 const e=explanation;explanation=function(q,a,ok){return e(q,a,ok)+(match(q)?circuit(true):'');};
 })();
-</script><style>.mainchoices .hgchoice{grid-column:1/-1;background:#3d3629;flex-direction:row;align-items:center;flex-wrap:wrap}.mainchoices .hgchoice svg{color:#f6c477}.mainchoices .hgchoice span{margin-left:auto}.subject.hg{--accent:#f6c477}.gmeter{margin-top:10px;height:7px}.gradegrid .verrou{opacity:.45;cursor:not-allowed;filter:grayscale(.6)}.gradegrid .verrou:hover{background:#253650}.gradegrid button .small{margin-top:4px}</style><style>.quiz-level{font-size:14px;font-weight:700;color:#65dfd0;margin-bottom:12px;letter-spacing:.3px}</style>
+</script><style>.mainchoices .hgchoice{grid-column:1/-1;background:#3d3629;flex-direction:row;align-items:center;flex-wrap:wrap}.mainchoices .hgchoice svg{color:#f6c477}.mainchoices .hgchoice span{margin-left:auto}.subject.hg{--accent:#f6c477}.gmeter{margin-top:10px;height:7px}.gradegrid .verrou{opacity:.45;cursor:not-allowed;filter:grayscale(.6)}.gradegrid .verrou:hover{background:#253650}.gradegrid button .small{margin-top:4px}</style><style>.quiz-level{font-size:14px;font-weight:700;color:#65dfd0;margin-bottom:12px;letter-spacing:.3px}</style><style>
+.acc{padding-top:6px}
+.acc-hero{position:relative;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:10px;background:radial-gradient(ellipse at 80% 40%,#1d4a4b 0%,#152238 55%,#111a2c 100%);border:1px solid #2d4466;border-radius:28px;padding:30px 30px 26px;overflow:hidden}
+.acc-hero h1{font-size:clamp(46px,9vw,86px);font-weight:900;letter-spacing:.02em;line-height:.9;margin:0;color:#fbf5e6;text-shadow:0 4px 0 #0b1322}
+.acc-hero .niveaux{font-size:clamp(24px,4.4vw,40px);font-weight:900;color:#65dfd0;margin:6px 0 14px}
+.acc-hero p{margin:0 0 20px;color:#c3d0ea;font-size:17px;max-width:420px}
+.acc-hero svg{width:100%;max-width:260px;justify-self:center;filter:drop-shadow(0 10px 30px #65dfd033)}
+.acc-go{display:inline-flex;align-items:center;gap:12px;background:#65dfd0;color:#10273a;font-size:20px;font-weight:900;padding:16px 26px;border-radius:18px;box-shadow:0 5px 0 #2f9b8d}
+.acc-go:hover{background:#7debdd}
+.acc-go small{display:block;font-size:13px;font-weight:600;opacity:.8}
+.acc-moi{display:flex;align-items:center;gap:16px;margin-top:18px;background:#1b2942;border:1px solid #334463;border-radius:20px;padding:16px 20px}
+.acc-moi .badge{width:56px;height:56px;border-radius:16px;background:#ffd166;color:#3a2a00;display:grid;place-items:center;font-weight:900;font-size:20px;flex:none}
+.acc-moi .t{flex:1;min-width:0}.acc-moi b{font-size:17px}.acc-moi .meter{margin-top:8px;height:8px}
+.acc h2{font-size:22px;margin:28px 0 12px}
+.parcours{display:flex;align-items:stretch;gap:0;overflow-x:auto;padding-bottom:4px}
+.etape{flex:1;min-width:96px;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;padding:6px 2px;text-align:center;position:relative}
+.etape:hover{background:none}
+.etape .rond{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:18px;background:#253653;border:3px solid #334463;position:relative;z-index:1}
+.etape.fini .rond{background:#65dfd0;color:#10273a;border-color:#65dfd0}
+.etape.encours .rond{border-color:#ffd166;box-shadow:0 0 0 5px #ffd16633}
+.etape.verrou{opacity:.45;cursor:not-allowed}
+.etape .small{font-size:12px}
+.etape:not(:last-child)::after{content:"";position:absolute;top:35px;left:calc(50% + 32px);right:calc(-50% + 32px);height:4px;border-radius:4px;background:#334463}
+.etape.fini:not(:last-child)::after{background:#65dfd0}
+.matieres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.matiere{background:#1b2942;border:1px solid #334463;border-radius:20px;padding:18px}
+.matiere .ic{font-size:30px}.matiere b{display:block;margin:8px 0 4px;font-size:17px}.matiere p{margin:0;font-size:14px}
+.comment{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;counter-reset:n}
+.comment div{background:#172436;border-radius:16px;padding:16px;font-size:14px;color:#b9c7e2;counter-increment:n}
+.comment div::before{content:counter(n);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#65dfd0;color:#10273a;font-weight:900;margin-bottom:8px}
+.comment b{display:block;color:#f5f7ff;margin-bottom:4px}
+@media(max-width:640px){.etape{min-width:0}.etape .rond{width:46px;height:46px;font-size:14px}.etape:not(:last-child)::after{top:29px;left:calc(50% + 26px);right:calc(-50% + 26px)}.etape .small{font-size:10px}.acc-hero{grid-template-columns:1fr;padding:24px 20px}.acc-hero svg{display:none}.matieres,.comment{grid-template-columns:1fr}.acc-go{width:100%;justify-content:center}}
+</style>
+<script>
+/* ---------- Vraie page d'accueil de Mission ---------- */
+(()=>{
+const CL=['CM2','6e','5e','4e','3e'],SEUIL=1000,CLE='mission-derniere-classe';
+const xpDe=g=>{try{return (JSON.parse(localStorage.getItem((g==='5e'?'mission5-':'mission-'+g+'-')+'fun-stats'))||{}).xp||0}catch(e){return 0}};
+const ouverte=k=>k===0||xpDe(CL[k])>0||xpDe(CL[k-1])>=SEUIL;
+const logo=`<svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="92" cy="110" r="78" fill="#65dfd0"/><circle cx="92" cy="110" r="56" fill="#153243"/><circle cx="92" cy="110" r="36" fill="#65dfd0"/><circle cx="92" cy="110" r="16" fill="#153243"/><path d="M92 110 164 38" stroke="#ffd166" stroke-width="13" stroke-linecap="round"/><path d="M140 30h34v34z" fill="#ffd166" stroke="#ffd166" stroke-width="6" stroke-linejoin="round"/><circle cx="92" cy="110" r="9" fill="#ffd166"/><path d="M40 30l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#ffd166"/><circle cx="178" cy="120" r="5" fill="#65dfd0"/><circle cx="24" cy="160" r="4" fill="#ffd166"/></svg>`;
+const sel=selectGrade;selectGrade=function(g){try{localStorage.setItem(CLE,g)}catch(e){}sel(g)};
+chooseGrade=function(){
+ clearTimeout(window.__auto);grade='';const h=document.getElementById('home');if(h)h.hidden=true;document.getElementById('levelHeader').textContent='';
+ let der='';try{der=localStorage.getItem(CLE)||''}catch(e){}
+ // classe à jouer : la dernière jouée si elle est ouverte, sinon la plus avancée des classes ouvertes
+ let k=CL.indexOf(der);if(k<0||!ouverte(k)){k=0;CL.forEach((g,i)=>{if(ouverte(i))k=i})}
+ const g=CL[k],xp=xpDe(g),niv=1+Math.floor(xp/200),dejaJoue=CL.some(c=>xpDe(c)>0);
+ app.innerHTML=`<div class="acc">
+  <section class="acc-hero"><div><h1>MISSION</h1><div class="niveaux">CM2 à 3<sup>e</sup></div>
+   <p>Révise les maths, les sciences et l'histoire-géo en relevant des défis. Gagne de l'XP, monte de niveau et débloque la classe suivante !</p>
+   <button class="acc-go" onclick="selectGrade('${g}')"><span>${dejaJoue?'Continuer':'Commencer'} en ${g}<small>${dejaJoue?'Niveau '+niv+' · '+xp+' XP':'Ta première mission t’attend'}</small></span><span>→</span></button></div>${logo}</section>
+  ${dejaJoue?`<div class="acc-moi"><div class="badge">${g}</div><div class="t"><b>${xp>=SEUIL?'Classe terminée ! ✓':'Encore '+(SEUIL-xp)+' XP pour terminer '+(g==='CM2'?'le CM2':'la '+g)}</b><div class="small">${k<CL.length-1?(xp>=SEUIL?'La '+CL[k+1]+' est débloquée.':'Termine-la pour débloquer la '+CL[k+1]+'.'):'Dernière classe du parcours.'}</div><div class="meter"><i style="width:${Math.min(100,xp/SEUIL*100)}%"></i></div></div></div>`:''}
+  <h2>Ton parcours</h2>
+  <div class="parcours">${CL.map((c,i)=>{const x=xpDe(c),o=ouverte(i),f=x>=SEUIL;return o?`<button class="etape ${f?'fini':i===k?'encours':''}" onclick="selectGrade('${c}')"><span class="rond">${f?'✓':c}</span><b>${c}</b><span class="small">${f?'Terminée':x?x+' / '+SEUIL+' XP':'À commencer'}</span></button>`:`<button class="etape verrou" disabled title="Termine la ${CL[i-1]} pour débloquer"><span class="rond">🔒</span><b>${c}</b><span class="small">Verrouillée</span></button>`}).join('')}</div>
+  <h2>Trois matières</h2>
+  <div class="matieres"><div class="matiere"><span class="ic">🧮</span><b>Maths</b><p>Calcul, fractions, équations, géométrie…</p></div><div class="matiere"><span class="ic">⚡</span><b>Sciences</b><p>Matière, énergie, électricité, mouvement…</p></div><div class="matiere"><span class="ic">🌍</span><b>Histoire-géo</b><p>Grandes dates, cartes et territoires…</p></div></div>
+  <h2>Comment ça marche</h2>
+  <div class="comment"><div><b>Réponds aux questions</b>Chaque bonne réponse rapporte 10 XP. Les séries donnent des bonus !</div><div><b>Le jeu s'adapte</b>Il revient sur tes erreurs et espace les notions que tu maîtrises.</div><div><b>Débloque la suite</b>À ${SEUIL} XP, la classe est terminée et la suivante s'ouvre.</div></div>
+ </div>`;window.scrollTo(0,0)};
+chooseGrade();
+})();
+</script>
