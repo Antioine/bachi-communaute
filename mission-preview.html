@@ -1,0 +1,73 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mission – aperçu</title>
+<!-- Aperçu animé pour l'accueil Bachi Games : une partie qui se joue toute seule (aucune interaction, aucune sauvegarde) -->
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;cursor:default;user-select:none}
+body{background:radial-gradient(ellipse at 80% 15%,#1d4a4b 0%,#152238 45%,#0f1726 100%);color:#f5f7ff;font:600 22px system-ui,-apple-system,Segoe UI,sans-serif;display:flex;flex-direction:column;padding:5vmin;gap:3.2vmin}
+header{display:flex;align-items:center;gap:3vmin}
+h1{font-size:10vmin;font-weight:900;letter-spacing:.02em;color:#fbf5e6;line-height:1;text-shadow:0 .6vmin 0 #0b1322}
+.cl{font-size:4.6vmin;font-weight:900;color:#65dfd0}
+.logo{margin-left:auto;width:16vmin;height:16vmin;animation:flotte 3s ease-in-out infinite}
+@keyframes flotte{50%{transform:translateY(-1.2vmin) rotate(-4deg)}}
+.hud{display:flex;justify-content:space-between;align-items:center;font-size:3.6vmin;color:#a6b5d5}
+.hud b{color:#65dfd0}
+.bar{height:1.6vmin;background:#2a3a58;border-radius:2vmin;overflow:hidden}
+.bar span{display:block;height:100%;width:0;background:#65dfd0;box-shadow:0 0 2vmin #65dfd0;transition:width .6s cubic-bezier(.2,.9,.3,1.2)}
+.carte{flex:1;background:#1b2942;border:.3vmin solid #334463;border-radius:4vmin;padding:4.5vmin;display:flex;flex-direction:column;gap:2.6vmin;animation:entre .45s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes entre{from{opacity:0;transform:translateX(8vmin) scale(.97)}}
+.mat{font-size:3.4vmin;font-weight:800;letter-spacing:.3vmin}
+.q{font-size:6.2vmin;font-weight:800;line-height:1.2}
+.reps{display:grid;grid-template-columns:1fr 1fr;gap:2.2vmin;margin-top:auto}
+.rep{background:#253653;border-radius:3vmin;padding:3.4vmin;font-size:5vmin;font-weight:800;text-align:center;transition:transform .15s,background .2s}
+.rep.choisie{transform:scale(.95)}
+.rep.bonne{background:#176b59;box-shadow:0 0 0 .6vmin #65dfd0,0 0 5vmin #65dfd088;animation:pop .5s cubic-bezier(.2,.9,.3,1.6)}
+@keyframes pop{40%{transform:scale(1.07)}}
+.xp{position:fixed;font-size:7vmin;font-weight:900;color:#65dfd0;text-shadow:0 .6vmin 2vmin #0008;pointer-events:none;animation:monte 1s ease-out forwards}
+@keyframes monte{from{opacity:1;transform:translate(-50%,0) scale(.7)}30%{transform:translate(-50%,-3vmin) scale(1.2)}to{opacity:0;transform:translate(-50%,-12vmin)}}
+.serie{position:fixed;left:50%;top:42%;font-size:9vmin;font-weight:900;color:#ffd166;text-shadow:0 1vmin 4vmin #f6a10088;white-space:nowrap;animation:serie 1.3s cubic-bezier(.2,.9,.3,1.3) forwards}
+@keyframes serie{0%{opacity:0;transform:translate(-50%,-50%) scale(.3) rotate(-8deg)}25%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}80%{opacity:1}to{opacity:0;transform:translate(-50%,-80%)}}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+</style></head><body>
+<header><div><h1>MISSION</h1><div class="cl" id="cl">CM2</div></div>
+<svg class="logo" viewBox="0 0 200 200" aria-hidden="true"><circle cx="92" cy="110" r="78" fill="#65dfd0"/><circle cx="92" cy="110" r="56" fill="#153243"/><circle cx="92" cy="110" r="36" fill="#65dfd0"/><circle cx="92" cy="110" r="16" fill="#153243"/><path d="M92 110 164 38" stroke="#ffd166" stroke-width="13" stroke-linecap="round"/><path d="M140 30h34v34z" fill="#ffd166" stroke="#ffd166" stroke-width="6" stroke-linejoin="round"/><circle cx="92" cy="110" r="9" fill="#ffd166"/></svg></header>
+<div class="hud"><span id="num">Question 1 / 8</span><span><b id="xp">0 XP</b> · 🔥 <span id="st">0</span></span></div>
+<div class="bar"><span id="bar"></span></div>
+<div id="zone"></div>
+<canvas id="fx"></canvas>
+<script>
+const Q=[
+ ['🧮 MATHS','#92baff','Calcule : 7 + 4 × 3','19',['33','14','84']],
+ ['⚡ SCIENCES','#f6c477','Quel état de l’eau correspond à la glace ?','Solide',['Liquide','Gazeux','Vapeur']],
+ ['📜 HISTOIRE','#f6c477','En quelle année commence la Révolution française ?','1789',['1815','1914','1492']],
+ ['🧮 MATHS','#92baff','Quelle est la moitié de 48 ?','24',['12','96','28']],
+ ['🌍 GÉOGRAPHIE','#f6c477','Quel fleuve traverse Paris ?','La Seine',['La Loire','Le Rhône','La Garonne']],
+ ['🧮 MATHS','#92baff','Aire d’un rectangle de 6 cm sur 4 cm ?','24 cm²',['20 cm²','10 cm²','48 cm²']],
+ ['⚡ SCIENCES','#f6c477','Quel objet attire un clou en fer sans le toucher ?','Un aimant',['Un verre','Du bois','Du papier']],
+ ['🧮 MATHS','#92baff','Écris 7/10 sous forme décimale.','0,7',['7','0,07','70']],
+];
+const $=id=>document.getElementById(id);let i=0,xp=0,st=0,tour=0;
+const melange=a=>{a=[...a];for(let k=a.length-1;k>0;k--){const j=Math.random()*(k+1)|0;[a[k],a[j]]=[a[j],a[k]]}return a};
+// confettis
+const cv=$('fx'),cx=cv.getContext('2d');let parts=[];
+const fit=()=>{cv.width=innerWidth;cv.height=innerHeight};fit();addEventListener('resize',fit);
+const cols=['#65dfd0','#ffd166','#f6c477','#92baff','#ff7aa2','#b388ff'];
+function burst(x,y,n){for(let k=0;k<n;k++){const a=Math.random()*7,s=Math.random()*9+3;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-5,r:Math.random()*6+4,c:cols[k%6],l:1,rot:Math.random()*6})}}
+(function boucle(){cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(p=>p.l>0);for(const p of parts){p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.rot+=.2;p.l-=.012;cx.save();cx.globalAlpha=Math.max(0,p.l);cx.translate(p.x,p.y);cx.rotate(p.rot);cx.fillStyle=p.c;cx.fillRect(-p.r,-p.r/2,p.r*2,p.r);cx.restore()}requestAnimationFrame(boucle)})();
+function question(){
+ const [m,coul,txt,ok,faux]=Q[i%Q.length],reps=melange([ok,...faux]);
+ $('num').textContent='Question '+(i%Q.length+1)+' / '+Q.length;
+ $('zone').innerHTML=`<div class="carte"><div class="mat" style="color:${coul}">${m}</div><div class="q">${txt}</div><div class="reps">${reps.map(r=>`<div class="rep">${r}</div>`).join('')}</div></div>`;
+ $('zone').style.cssText='flex:1;display:flex';
+ setTimeout(()=>{   // le « joueur » répond
+  const b=[...document.querySelectorAll('.rep')].find(e=>e.textContent===ok);b.classList.add('choisie');
+  setTimeout(()=>{b.classList.remove('choisie');b.classList.add('bonne');xp+=10;st++;$('xp').textContent=xp+' XP';$('st').textContent=st;
+   $('bar').style.width=((i%Q.length+1)/Q.length*100)+'%';
+   const r=b.getBoundingClientRect(),f=document.createElement('div');f.className='xp';f.textContent='+10 XP';f.style.left=(r.left+r.width/2)+'px';f.style.top=(r.top-10)+'px';document.body.append(f);setTimeout(()=>f.remove(),1000);
+   burst(r.left+r.width/2,r.top+r.height/2,26);
+   if(st===3||st===6){const s=document.createElement('div');s.className='serie';s.textContent='🔥 Série de '+st+' !';document.body.append(s);setTimeout(()=>s.remove(),1300);burst(innerWidth/2,innerHeight*.4,60)}
+   setTimeout(()=>{i++;if(i%Q.length===0){tour++;st=0;xp=0;$('bar').style.width='0';$('cl').textContent=['CM2','6e','5e','4e','3e'][tour%5]}question()},1500);
+  },380);
+ },1500);
+}
+question();
+</script></body></html>
