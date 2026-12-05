@@ -301,7 +301,7 @@ menu=function(){clearTimeout(window.__auto);if(!grade){chooseGrade();return;}doc
 window.missionHG=function(){clearTimeout(window.__auto);document.getElementById('home').hidden=false;app.innerHTML=`<div class="dash"><section class="panel subject hg"><h2>Histoire-géographie</h2><button class="subject-play" onclick="start('hg')">Défi histoire-géo · 10 questions <span>→</span></button><div class="grid">${tile(6)}${tile(7)}</div></section></div>`;window.scrollTo(0,0)};
 window.missionSubject=function(math){clearTimeout(window.__auto);document.getElementById('home').hidden=false;app.innerHTML=`<div class="dash">${subject(math)}</div>`;window.scrollTo(0,0)};
 
-chooseGrade=function(){clearTimeout(window.__auto);grade='';document.getElementById('home').hidden=true;document.getElementById('levelHeader').textContent='MISSION';app.innerHTML=`<div class="dash"><h1>Choisis ta classe</h1><p>Ton aventure commence ici.</p><div class="grid gradegrid">${(()=>{const CL=['CM2','6e','5e','4e','3e'],SEUIL=1000;   /* une classe est terminée à 1000 XP ; la suivante se débloque */
+chooseGrade=function(){clearTimeout(window.__auto);grade='';document.getElementById('home').hidden=true;document.getElementById('levelHeader').textContent='MISSION';app.innerHTML=`<div class="dash"><h1>Choisis ta classe</h1><p>Ton aventure commence ici.</p><div class="grid gradegrid">${(()=>{const CL=['CM2','6e','5e','4e','3e'],SEUIL=300;   /* une classe est terminée à 300 XP ; la suivante se débloque */
  const xpDe=g=>{try{return (JSON.parse(localStorage.getItem((g==='5e'?'mission5-':'mission-'+g+'-')+'fun-stats'))||{}).xp||0}catch(e){return 0}};
  return CL.map((g,k)=>{const xp=xpDe(g),prec=CL[k-1],ouverte=k===0||xp>0||xpDe(prec)>=SEUIL,fini=xp>=SEUIL,pct=Math.min(100,xp/SEUIL*100);
   return ouverte?`<button onclick="selectGrade('${g}')">${g}${fini?' ✓':''}<div class="small">${fini?'Classe terminée · '+xp+' XP':xp?xp+' / '+SEUIL+' XP':'À toi de jouer !'}</div><div class="meter gmeter"><i style="width:${xp?Math.max(pct,4):0}%"></i></div></button>`
@@ -362,7 +362,7 @@ const e=explanation;explanation=function(q,a,ok){return e(q,a,ok)+(match(q)?circ
 <script>
 /* ---------- Vraie page d'accueil de Mission ---------- */
 (()=>{
-const CL=['CM2','6e','5e','4e','3e'],SEUIL=1000,CLE='mission-derniere-classe';
+const CL=['CM2','6e','5e','4e','3e'],SEUIL=300,CLE='mission-derniere-classe';
 const xpDe=g=>{try{return (JSON.parse(localStorage.getItem((g==='5e'?'mission5-':'mission-'+g+'-')+'fun-stats'))||{}).xp||0}catch(e){return 0}};
 const ouverte=k=>k===0||xpDe(CL[k])>0||xpDe(CL[k-1])>=SEUIL;
 const logo=`<svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="92" cy="110" r="78" fill="#65dfd0"/><circle cx="92" cy="110" r="56" fill="#153243"/><circle cx="92" cy="110" r="36" fill="#65dfd0"/><circle cx="92" cy="110" r="16" fill="#153243"/><path d="M92 110 164 38" stroke="#ffd166" stroke-width="13" stroke-linecap="round"/><path d="M140 30h34v34z" fill="#ffd166" stroke="#ffd166" stroke-width="6" stroke-linejoin="round"/><circle cx="92" cy="110" r="9" fill="#ffd166"/><path d="M40 30l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#ffd166"/><circle cx="178" cy="120" r="5" fill="#65dfd0"/><circle cx="24" cy="160" r="4" fill="#ffd166"/></svg>`;
