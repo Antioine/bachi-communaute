@@ -7,8 +7,12 @@
    à la page Bachi Games qui l'affiche, qui la range dans le compte du joueur connecté
    (et la renvoie au lancement, sur n'importe quel appareil).
    Le jeu ne voit jamais la session ni le compte : seulement ses propres données.
+   Score (records de l'accueil) : appeler window.bachiScore(n) quand le score du joueur augmente.
    ========================================================= */
 (() => {
+  // Score : window.bachiScore(n) envoie le score du joueur (ex. total d'XP) à la page Bachi Games,
+  // qui l'enregistre pour ce jeu dans les records si le joueur est connecté (sinon rien ne se passe).
+  window.bachiScore = n => { if (window.parent !== window && Number.isFinite(+n) && +n > 0) try { window.parent.postMessage({ bachi: 1, type: 'score', score: Math.round(+n) }, '*'); } catch (e) {} };
   if (window.parent === window) return;                    // jeu ouvert seul : rien à faire
   const me = document.currentScript;
   const prefixe = (me && me.dataset.prefixe || '').trim();
