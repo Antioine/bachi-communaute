@@ -392,5 +392,6 @@ chooseGrade();
 /* Bachi Games : total d'XP (toutes classes) envoyé aux records de l'accueil quand il augmente */
 (()=>{const cles=['CM2','6e','5e','4e','3e'].map(g=>(g==='5e'?'mission5-':'mission-'+g+'-')+'fun-stats');
 const total=()=>cles.reduce((t,k)=>{try{return t+((JSON.parse(localStorage.getItem(k))||{}).xp||0)}catch(e){return t}},0);
-let dernier=total();setInterval(()=>{const t=total();if(t>dernier){dernier=t;window.bachiScore&&window.bachiScore(t);}},3000);})();
+let dernier=total();setTimeout(()=>{if(dernier>0&&window.bachiScore)window.bachiScore(dernier)},2500);   // total actuel au lancement (la page Bachi Games ne l'enregistre que s'il bat le record du joueur)
+setInterval(()=>{const t=total();if(t>dernier){dernier=t;window.bachiScore&&window.bachiScore(t);}},3000);})();
 </script>
